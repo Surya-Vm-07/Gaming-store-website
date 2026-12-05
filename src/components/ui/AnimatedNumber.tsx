@@ -5,12 +5,13 @@ import { useInView, useMotionValueEvent, useSpring } from "motion/react";
 import { formatCompact, formatINR, formatInt } from "@/lib/format";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
-export type NumberFormat = "int" | "inr" | "compact";
+export type NumberFormat = "int" | "inr" | "compact" | "plain";
 
 const FORMATTERS: Record<NumberFormat, (n: number) => string> = {
   int: formatInt,
   inr: formatINR,
   compact: formatCompact,
+  plain: (n) => String(Math.round(n)),
 };
 
 interface AnimatedNumberProps {
