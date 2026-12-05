@@ -15,7 +15,9 @@ export function useOverlay(open: boolean, panelRef: RefObject<HTMLElement | null
   useEffect(() => {
     if (!open) return;
     const { lock, unlock } = useUiStore.getState();
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // SVG openers count too: floor-plan stations are focusable <g> elements.
+    const active = document.activeElement;
+    const opener = active instanceof HTMLElement || active instanceof SVGElement ? active : null;
     // If the opener is swapped out while open (e.g. Register → confirmation badge), fall back to its scope.
     const scope = opener?.closest<HTMLElement>("[data-focus-scope]") ?? null;
     lock();

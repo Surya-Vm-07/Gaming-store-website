@@ -10,6 +10,7 @@ import { KineticText } from "@/components/ui/KineticText";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { useFinePointer, useIsMobile, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+import { useWebGLTier } from "@/hooks/useWebGLTier";
 import { spring } from "@/lib/motion";
 
 const HeroCanvas = dynamic(() => import("@/components/three/HeroCanvas"), {
@@ -26,6 +27,7 @@ export function Hero(): JSX.Element {
   const mobile = useIsMobile();
   const fine = useFinePointer();
   const reduced = usePrefersReducedMotion();
+  const live3d = useWebGLTier() === "hardware";
   const lenis = useLenis();
 
   const px = useMotionValue(0);
@@ -67,13 +69,17 @@ export function Hero(): JSX.Element {
         style={{ opacity: canvasOpacity }}
       >
         <div className="absolute inset-0 opacity-60 sm:opacity-100">
-          <HeroCanvas
-            eventSource={ref}
-            progress={scrollYProgress}
-            active={onScreen}
-            particles={mobile ? 600 : 1200}
-            reducedMotion={reduced}
-          />
+          {live3d ? (
+            <HeroCanvas
+              eventSource={ref}
+              progress={scrollYProgress}
+              active={onScreen}
+              particles={mobile ? 600 : 1200}
+              reducedMotion={reduced}
+            />
+          ) : (
+            <CanvasFallback />
+          )}
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-void/30 via-void/70 to-void/50 sm:hidden" aria-hidden="true" />
       </motion.div>

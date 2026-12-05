@@ -8,6 +8,8 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { FLAGSHIP_ID, getProduct } from "@/data/products";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+import { useWebGLTier } from "@/hooks/useWebGLTier";
+import { ProductArt } from "./ProductArt";
 import { useSound } from "@/hooks/useSound";
 import { formatINR } from "@/lib/format";
 import { MAX_LINE_QTY } from "@/lib/pricing";
@@ -24,6 +26,7 @@ const flagship = getProduct(FLAGSHIP_ID);
 /** Flagship band: drag-to-rotate procedural GPU beside its specs, price and Add to cart. */
 export function StoreSpotlight(): JSX.Element | null {
   const reduced = usePrefersReducedMotion();
+  const tier = useWebGLTier();
   const add = useCartStore((s) => s.add);
   const toast = useUiStore((s) => s.toast);
   const play = useSound();
@@ -45,12 +48,22 @@ export function StoreSpotlight(): JSX.Element | null {
     <GlassPanel as="section" glow className="relative overflow-hidden" aria-labelledby="spotlight-title">
       <div className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-[40rem] max-w-full rounded-full bg-deep/25 blur-[120px]" aria-hidden="true" />
       <div className="relative grid lg:grid-cols-[1.15fr_1fr]">
-        <div className="relative aspect-[4/3] min-h-[260px] cursor-grab active:cursor-grabbing lg:aspect-auto lg:min-h-[460px]" data-cursor="default">
-          <GpuShowcaseCanvas reducedMotion={reduced} />
-          <p className="label pointer-events-none absolute bottom-4 left-5 inline-flex items-center gap-2 text-mute">
-            <Hand className="size-3.5" aria-hidden="true" /> Drag to rotate
-          </p>
-        </div>
+        {tier === "hardware" ? (
+          <div className="relative aspect-[4/3] min-h-[260px] cursor-grab active:cursor-grabbing lg:aspect-auto lg:min-h-[460px]" data-cursor="default">
+            <GpuShowcaseCanvas reducedMotion={reduced} />
+            <p className="label pointer-events-none absolute bottom-4 left-5 inline-flex items-center gap-2 text-mute">
+              <Hand className="size-3.5" aria-hidden="true" /> Drag to rotate
+            </p>
+          </div>
+        ) : (
+          <div className="relative grid aspect-[4/3] min-h-[260px] place-items-center p-8 lg:aspect-auto lg:min-h-[460px]">
+            {tier === "pending" ? (
+              <CanvasFallback />
+            ) : (
+              <ProductArt id={flagship.id} category={flagship.category} accent={flagship.accent} className="w-full max-w-md" />
+            )}
+          </div>
+        )}
         <div className="flex flex-col justify-center gap-6 border-t border-line p-6 md:p-10 lg:border-t-0 lg:border-l">
           <div>
             <p className="label text-volt">Flagship · {flagship.brand}</p>

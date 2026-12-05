@@ -45,8 +45,6 @@ export const ZONE_BY_ID: Readonly<Record<ZoneId, Zone>> = {
   console: ZONES[2]!,
 };
 
-export const ZONE_IDS: readonly ZoneId[] = ["pro", "vip", "console"];
-
 export function isZoneId(value: string | null | undefined): value is ZoneId {
   return value === "pro" || value === "vip" || value === "console";
 }
