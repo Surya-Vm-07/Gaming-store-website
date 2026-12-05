@@ -16,6 +16,8 @@ export function useOverlay(open: boolean, panelRef: RefObject<HTMLElement | null
     if (!open) return;
     const { lock, unlock } = useUiStore.getState();
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // If the opener is swapped out while open (e.g. Register → confirmation badge), fall back to its scope.
+    const scope = opener?.closest<HTMLElement>("[data-focus-scope]") ?? null;
     lock();
 
     const focusFirst = requestAnimationFrame(() => {
@@ -56,6 +58,7 @@ export function useOverlay(open: boolean, panelRef: RefObject<HTMLElement | null
       document.removeEventListener("keydown", onKey);
       unlock();
       if (opener?.isConnected) opener.focus({ preventScroll: true });
+      else if (scope?.isConnected) (scope.querySelector<HTMLElement>("[data-focus-return]") ?? scope.querySelector<HTMLElement>(FOCUSABLE) ?? scope).focus({ preventScroll: true });
     };
   }, [open, panelRef]);
 }

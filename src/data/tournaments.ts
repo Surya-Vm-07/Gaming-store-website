@@ -1,4 +1,4 @@
-import type { BracketMatch, Tournament } from "@/types/esports";
+import type { BracketMatch, Tournament, TournamentStatus } from "@/types/esports";
 
 function bracket(seeds: readonly string[], winners: readonly ("a" | "b" | undefined)[]): BracketMatch[] {
   const qf: BracketMatch[] = [0, 1, 2, 3].map((i) => ({
@@ -93,3 +93,15 @@ export const ROSTER_SIZE: Readonly<Record<Tournament["format"], number>> = {
   "5v5": 5,
   "1v1": 1,
 };
+
+const LIVE_WINDOW_MS = 6 * 60 * 60 * 1000;
+
+/** Status is always derived: full at capacity, filling at ≥75%, live from start to +6h, else open.
+ *  `now` is 0 until mounted, in which case "live" is never claimed. */
+export function deriveStatus(t: Tournament, taken: number, now: number): TournamentStatus {
+  const start = new Date(t.startsAt).getTime();
+  if (now && now >= start && now < start + LIVE_WINDOW_MS) return "live";
+  if (taken >= t.slotsTotal) return "full";
+  if (taken / t.slotsTotal >= 0.75) return "filling";
+  return "open";
+}
