@@ -42,7 +42,7 @@ function ModalPanel({ onClose, title, eyebrow, children }: Omit<ModalProps, "ope
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 8 }}
         transition={spring.soft}
-        className="glass relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-drawer bg-carbon/90 outline-none"
+        className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-drawer border border-line bg-carbon outline-none"
       >
         <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-2">
           <div>

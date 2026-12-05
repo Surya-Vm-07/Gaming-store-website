@@ -36,7 +36,7 @@ export function CyberCore({ progress, reducedMotion }: CyberCoreProps): JSX.Elem
   const group = useRef<THREE.Group>(null);
   const shell = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
-  const glow = useMemo(glowTexture, []);
+  const glow = useMemo(() => glowTexture(), []);
   const bg = useMemo(() => new THREE.Color("#05060A"), []);
 
   useFrame((state, delta) => {

@@ -304,3 +304,22 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ───────────────────────── Floor plan ───────────────────────── */
+
+.station-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: station-pulse 1.8s var(--ease-out-expo) infinite;
+}
+
+@keyframes station-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}

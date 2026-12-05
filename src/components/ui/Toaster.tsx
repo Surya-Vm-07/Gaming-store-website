@@ -30,7 +30,7 @@ function ToastItem({ toast }: { toast: Toast }): JSX.Element {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, x: 40, transition: { duration: 0.2 } }}
       transition={spring.soft}
-      className="glass pointer-events-auto flex w-full items-start gap-3 rounded-card bg-carbon/85 p-4 shadow-2xl shadow-black/50"
+      className="pointer-events-auto flex w-full items-start gap-3 rounded-card border border-line bg-carbon/95 p-4 shadow-2xl shadow-black/50 backdrop-blur-xl"
     >
       <Icon className={cn("mt-0.5 size-5 shrink-0", className)} aria-hidden="true" />
       <div className="min-w-0 flex-1">

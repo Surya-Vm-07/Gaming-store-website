@@ -26,12 +26,14 @@ interface AnimatedNumberProps {
 export function AnimatedNumber({ value, format = "int", countUp = true, className }: AnimatedNumberProps): JSX.Element {
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(!countUp);
+  const target = useRef(value);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduced = usePrefersReducedMotion();
   const mv = useSpring(value, { stiffness: 90, damping: 22, restDelta: 0.5 });
   const fmt = FORMATTERS[format];
 
   useEffect(() => {
+    target.current = value;
     if (reduced) {
       mv.jump(value);
       return;
@@ -45,7 +47,12 @@ export function AnimatedNumber({ value, format = "int", countUp = true, classNam
   }, [value, inView, reduced, mv]);
 
   useMotionValueEvent(mv, "change", (v) => {
-    if (ref.current) ref.current.textContent = fmt(v);
+    // Within a unit of the target, print the exact value so a settling spring never rounds short.
+    const shown = Math.abs(v - target.current) < 1 ? target.current : v;
+    if (ref.current) ref.current.textContent = fmt(shown);
+  });
+  useMotionValueEvent(mv, "animationComplete", () => {
+    if (ref.current) ref.current.textContent = fmt(target.current);
   });
 
   return (
