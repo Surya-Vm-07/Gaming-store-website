@@ -14,8 +14,8 @@ export default function GpuShowcaseCanvas({ reducedMotion }: { reducedMotion: bo
       gl={{ antialias: true, powerPreference: "high-performance", alpha: true }}
       aria-hidden="true"
     >
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[3, 4, 5]} intensity={1.4} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[3, 4, 5]} intensity={2.4} />
       <pointLight position={[-3, -1, 2]} intensity={14} color="#7B5CFF" />
       <PresentationControls
         global={false}
@@ -30,8 +30,9 @@ export default function GpuShowcaseCanvas({ reducedMotion }: { reducedMotion: bo
         </Float>
       </PresentationControls>
       <ContactShadows position={[0, -1.35, 0]} opacity={0.45} scale={8} blur={2.6} far={3} color="#00D2FF" />
-      <Environment resolution={64} environmentIntensity={0.45}>
-        <Lightformer form="rect" intensity={3} color="#00D2FF" position={[0, 3, 2]} scale={[6, 1, 1]} />
+      <Environment resolution={64} environmentIntensity={1.1}>
+        <Lightformer form="rect" intensity={4} color="#E8F1FF" position={[0, 3, 3]} scale={[8, 2, 1]} />
+        <Lightformer form="rect" intensity={3} color="#00D2FF" position={[0, -2, 3]} scale={[6, 1, 1]} />
         <Lightformer form="rect" intensity={2} color="#7B5CFF" position={[-4, 0, -1]} scale={[1, 4, 1]} />
         <Lightformer form="ring" intensity={2} color="#E8F1FF" position={[4, 1, 3]} scale={2} />
       </Environment>

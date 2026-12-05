@@ -11,20 +11,20 @@ function Fan({ x, spin }: { x: number; spin: (el: THREE.Group | null, i: number)
   const i = FAN_X.indexOf(x);
   return (
     <group position={[x, 0, 0.19]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.47, 0.025, 8, 48]} />
-        <meshStandardMaterial color="#1a2132" metalness={0.8} roughness={0.3} />
+      <mesh>
+        <torusGeometry args={[0.47, 0.03, 8, 48]} />
+        <meshStandardMaterial color="#00D2FF" emissive="#00D2FF" emissiveIntensity={1.4} toneMapped={false} />
       </mesh>
       <group ref={(el) => spin(el, i)}>
         {Array.from({ length: 9 }, (_, b) => (
           <mesh key={b} rotation={[0, 0, (b / 9) * Math.PI * 2]} position={[0, 0, 0]}>
-            <boxGeometry args={[0.07, 0.44, 0.02]} />
-            <meshStandardMaterial color="#0B0E14" metalness={0.2} roughness={0.6} />
+            <boxGeometry args={[0.08, 0.44, 0.02]} />
+            <meshStandardMaterial color="#3a4760" metalness={0.3} roughness={0.5} />
           </mesh>
         ))}
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.13, 0.13, 0.06, 32]} />
-          <meshStandardMaterial color="#131824" metalness={0.9} roughness={0.25} />
+          <meshStandardMaterial color="#8A94A8" metalness={0.9} roughness={0.25} />
         </mesh>
       </group>
     </group>
@@ -48,11 +48,11 @@ export function GpuModel({ reducedMotion }: { reducedMotion: boolean }): JSX.Ele
   return (
     <group rotation={[0.25, -0.5, 0.05]}>
       <RoundedBox args={[3.4, 1.3, 0.34]} radius={0.08} smoothness={4}>
-        <meshStandardMaterial color="#131824" metalness={0.85} roughness={0.32} />
+        <meshStandardMaterial color="#2b3447" metalness={0.55} roughness={0.38} />
       </RoundedBox>
       <mesh position={[0, 0, -0.2]}>
         <boxGeometry args={[3.36, 1.26, 0.04]} />
-        <meshStandardMaterial color="#0B0E14" metalness={0.95} roughness={0.2} />
+        <meshStandardMaterial color="#1a2132" metalness={0.8} roughness={0.3} />
       </mesh>
       {FAN_X.map((x) => (
         <Fan key={x} x={x} spin={spin} />
