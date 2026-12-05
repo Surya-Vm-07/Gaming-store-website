@@ -11,7 +11,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
         <path d="M11.6 21V11l8.8 10V11" fill="none" stroke="var(--color-volt)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       {compact ? null : (
-        <span className="font-display text-[15px] leading-none font-bold tracking-[0.22em]">
+        <span className="font-display text-[15px] leading-none font-bold tracking-[0.22em] max-[399px]:tracking-[0.14em] max-[359px]:hidden">
           NEXUS<span className="text-volt">·</span>ARENA
         </span>
       )}

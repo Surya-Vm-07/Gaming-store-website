@@ -9,6 +9,8 @@ let lastTick = 0;
 function context(): { ctx: AudioContext; master: GainNode } | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
+    // Never build the context before a user gesture: browsers block it and log a warning.
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return null;
     const Ctor = window.AudioContext;
     if (!Ctor) return null;
     ctx = new Ctor();
